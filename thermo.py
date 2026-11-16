@@ -1,6 +1,6 @@
 def temps(T1, r, k, Te, cp, Ve):
     T2 = T1*(r**((k-1)/k))
-    T4 = ((Ve**2)/(2*cp))+Te
+    T4 = ((Ve**2)/(2*cp))*0.001+Te
     T3 = T4*(r**((k-1)/k))
 
     return T2, T3, T4
@@ -70,3 +70,23 @@ def nth(WN, Qi):
     nth = WN / Qi
     
     return nth
+
+def nc(T1, Te):
+    nc = 1 - (T1 / Te)
+    
+    return nc
+
+def FL(Pj, WgKE):
+    FL = 1 - ((WgKE-Pj)/Pj)**0.5
+    
+    return FL
+
+def Te_para_study(Tes, T1, m, cp, Qi):
+    Qos = []
+    nths = []
+    for Te in Tes:
+        Qo = m*cp*(Te-T1)
+        nth = 1 - Qo/Qi
+        Qos.append(Qo)
+        nths.append(nth)
+    return Qos, nths
