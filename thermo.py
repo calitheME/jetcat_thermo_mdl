@@ -71,13 +71,13 @@ def nth(WN, Qi):
     
     return nth
 
-def nc(T1, Te):
-    nc = 1 - (T1 / Te)
+def nc(Qo, Qi):
+    nc = 1 - Qo/Qi
     
     return nc
 
 def FL(Pj, WgKE):
-    FL = 1 - ((WgKE-Pj)/Pj)**0.5
+    FL = 1 - ((Pj-WgKE)/Pj)**0.5
     
     return FL
 
